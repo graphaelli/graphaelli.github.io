@@ -2,3 +2,6 @@
 /public/
 /resources/_gen/
 .hugo_build.lock
+/tests/visual/.site/
+/tests/visual/node_modules/
+/tests/visual/test-results/

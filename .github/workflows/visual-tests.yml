@@ -1,0 +1,55 @@
+name: Visual regression tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: visual-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          fetch-depth: 201
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '22'
+      - name: Install Hugo Extended
+        env:
+          HUGO_VERSION: '0.168.0'
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          echo "b7cd5087c39bf5584e40180bd04fab0c6fb19f2913cd63121da8663e112a08db  $RUNNER_TEMP/hugo.deb" | sha256sum --check
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+      - name: Capture the site
+        working-directory: tests/visual
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+          npm test
+      - uses: visualtests-dev/action@7ccd879e2e35250990203bb81298dd7688459308
+        if: >-
+          ${{ vars.VISUALTESTS_ENABLED == 'true'
+            && (github.ref == 'refs/heads/main'
+              || (github.event_name == 'pull_request'
+                && github.event.pull_request.head.repo.full_name == github.repository
+                && github.actor != 'dependabot[bot]')) }}
+        with:
+          suite: site
+          working-directory: tests/visual
+          require-sidecars: true
