@@ -94,11 +94,10 @@ jobs:
           npm test
       - uses: visualtests-dev/action@7ccd879e2e35250990203bb81298dd7688459308
         if: >-
-          ${{ vars.VISUALTESTS_ENABLED == 'true'
-            && (github.ref == 'refs/heads/main'
-              || (github.event_name == 'pull_request'
-                && github.event.pull_request.head.repo.full_name == github.repository
-                && github.actor != 'dependabot[bot]')) }}
+          ${{ github.ref == 'refs/heads/main'
+            || (github.event_name == 'pull_request'
+              && github.event.pull_request.head.repo.full_name == github.repository
+              && github.actor != 'dependabot[bot]') }}
         with:
           suite: site
           working-directory: tests/visual
