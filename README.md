@@ -30,7 +30,7 @@ Open [http://localhost:1313/](http://localhost:1313/) in your browser.
 
 ### Visual regression tests
 
-With Node.js 22+, Python 3, and Hugo Extended installed, run:
+With Node.js 22+ and Hugo Extended installed, run:
 
 ```bash
 cd tests/visual
@@ -39,7 +39,7 @@ npx playwright install --only-shell chromium
 npm test
 ```
 
-The tests build the site locally and capture five pages at desktop and mobile widths.
+The tests run Hugo's local server in production mode and capture five pages at desktop and mobile widths.
 To enable comparisons in CI, connect the repository to the
 [Visualtests GitHub App](https://github.com/apps/visualtests-dev) and set the repository
 Actions variable `VISUALTESTS_ENABLED` to `true`. Run the visual workflow on `main`

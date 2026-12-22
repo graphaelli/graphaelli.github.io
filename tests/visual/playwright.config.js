@@ -1,7 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
 
-const baseURL = 'http://127.0.0.1:4173';
+const port = 4173;
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: '.',
@@ -20,9 +21,9 @@ export default defineConfig({
   webServer: {
     cwd: fileURLToPath(new URL('../..', import.meta.url)),
     command:
-      `hugo --gc --minify --cleanDestinationDir --baseURL ${baseURL}/ --destination tests/visual/.site` +
-      ' && python3 -m http.server 4173 --bind 127.0.0.1 --directory tests/visual/.site',
-    env: { HUGO_ENVIRONMENT: 'production', TZ: 'America/New_York' },
+      `hugo server --environment production --minify --baseURL ${baseURL}/ --port ${port}` +
+      ' --appendPort=false --renderToMemory --watch=false --disableLiveReload',
+    env: { TZ: 'America/New_York' },
     url: baseURL,
   },
 });
