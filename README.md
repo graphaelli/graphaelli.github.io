@@ -28,6 +28,23 @@ hugo server -D
 
 Open [http://localhost:1313/](http://localhost:1313/) in your browser.
 
+### Visual regression tests
+
+With Node.js 22+ and Hugo Extended installed, run:
+
+```bash
+cd tests/visual
+npm ci
+npx playwright install --only-shell chromium
+npm test
+```
+
+The tests run Hugo's local server in production mode and capture five pages at desktop and mobile widths.
+To enable comparisons in CI, connect the repository to the
+[Visualtests GitHub App](https://github.com/apps/visualtests-dev) and set the repository
+Actions variable `VISUALTESTS_ENABLED` to `true`. The next run of the Hugo site
+workflow on `main` establishes the baseline.
+
 ---
 
 ## Creating a New Post
