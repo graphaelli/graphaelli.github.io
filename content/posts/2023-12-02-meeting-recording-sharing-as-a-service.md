@@ -1,5 +1,6 @@
 +++
 title = "Meeting Recording Sharing as a Service"
+description = "How Elastic automated copying Zoom recordings to Google Drive so teammates could find them."
 date = 2023-12-02T12:00:16-05:00
 +++
 

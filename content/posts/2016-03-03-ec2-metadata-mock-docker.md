@@ -1,5 +1,6 @@
 +++
 title = "EC2 Metadata service mocking with Docker"
+description = "How to mock the EC2 instance metadata service in Docker and test applications that use IAM roles."
 date = 2016-03-03T00:00:00-05:00
 +++
 

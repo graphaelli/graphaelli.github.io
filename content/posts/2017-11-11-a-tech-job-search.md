@@ -1,5 +1,6 @@
 +++
 title = "A tech job search in 2017"
+description = "What Gil Raphaelli learned about referrals, interviews, and finding a software job in 2017."
 date = 2017-11-11T22:22:22-05:00
 +++
 
