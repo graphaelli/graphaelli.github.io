@@ -25,25 +25,38 @@ test.describe('homepage', () => {
     await expect(planner.getByRole('paragraph').getByText('You’re already there.')).toBeVisible();
   });
 
-  test('plays the train along the selected route and respects reduced motion', async ({ page }) => {
+  test('loops the selected route on load and respects reduced motion', async ({ page }) => {
     const map = page.getByRole('group', { name: 'Map of posts and projects on four transit lines' });
     const planner = page.getByRole('form', { name: 'Trip planner' });
+    const motion = map.locator('animateMotion');
+    await expect(motion).toHaveAttribute('repeatCount', 'indefinite');
+    const initialPath = await motion.getAttribute('path');
+    const train = map.locator('g:has(animateMotion)');
+    const position = () => train.evaluate(node => {
+      const { e: x, f: y } = node.getCTM();
+      return [x, y];
+    });
+    const start = await position();
+    await expect.poll(position).not.toEqual(start);
+
+    const pause = planner.getByRole('button', { name: 'Pause train' });
+    const resume = planner.getByRole('button', { name: 'Resume train' });
+    await pause.click();
+    expect(await map.evaluate(node => node.animationsPaused())).toBe(true);
+    await resume.click();
+    expect(await map.evaluate(node => node.animationsPaused())).toBe(false);
+
     const route = planner.getByRole('button', { name: /7 stops, 3 transfers/ });
-    const showMap = planner.getByRole('button', { name: 'Show on map' });
     await route.click();
     await expect(route).toHaveAttribute('aria-pressed', 'true');
-    if (await showMap.isVisible()) await showMap.click();
-
-    const train = map.locator('g:has(animateMotion)');
-    await expect(train).toHaveCount(1);
-    const startingPoint = await train.evaluate(node => node.getCTM().e);
-    await expect.poll(() => train.evaluate(node => node.getCTM().e)).not.toBe(startingPoint);
+    await expect(motion).not.toHaveAttribute('path', initialPath);
+    await expect(motion).toHaveAttribute('repeatCount', 'indefinite');
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(train).toHaveCount(0);
     await route.click();
-    if (await showMap.isVisible()) await showMap.click();
     await expect(train).toHaveCount(0);
+    await expect(pause).toBeHidden();
   });
 
   test('filters the timetable and navigates from a station link', async ({ page }) => {

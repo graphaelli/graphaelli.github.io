@@ -19,6 +19,7 @@ const pages = [
 
 for (const { name, path, title } of pages) {
   test(name, async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const response = await page.goto(path);
     expect(response?.ok()).toBe(true);
     await expect(page).toHaveTitle(path === '/' ? title : `${title} - g.raphaelli.com`);

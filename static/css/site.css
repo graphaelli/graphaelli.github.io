@@ -207,6 +207,17 @@ button, select, input { font: inherit; color: inherit; }
   cursor: pointer;
 }
 .show-map:hover { background: #fff; }
+.map-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.pause-train {
+  padding: 0 6px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
 
 @media (min-width: 1000px) {
   .stage:has(.map:not([hidden])) :is(.map, .intro, .plan) { grid-area: 1 / 1; }

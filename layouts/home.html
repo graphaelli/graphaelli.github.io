@@ -48,7 +48,10 @@
         </div>
         <div id="service-message" role="status" class="sr-only"></div>
         <div class="routes" id="routes"></div>
-        <button class="show-map" id="show-map" type="button">Show on map ↑</button>
+        <div class="map-controls">
+          <button class="show-map" id="show-map" type="button">Show on map ↑</button>
+          <button class="pause-train" id="pause-train" type="button">Pause train</button>
+        </div>
       </form>
     </div>
     <script type="application/json" id="transit-data">{{ dict "stations" $stations "lines" $transit.lines | jsonify | safeJS }}</script>

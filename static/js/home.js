@@ -3,6 +3,7 @@ const map = document.querySelector('#map');
 const results = document.querySelector('#routes');
 const serviceMessage = document.querySelector('#service-message');
 const showMap = document.querySelector('#show-map');
+const pauseTrain = document.querySelector('#pause-train');
 const from = document.querySelector('#from');
 const to = document.querySelector('#to');
 const walk = document.querySelector('#walk');
@@ -94,7 +95,7 @@ function showRoutes() {
       selected = index;
       button.setAttribute('aria-pressed', 'true');
       serviceMessage.textContent = `Selected route: ${routeCaption(route)}.`;
-      drawMap(wideMap.matches);
+      drawMap();
     });
     results.append(button);
   });
@@ -130,7 +131,7 @@ const diagonalFirst = new Set(['ipython:recordings', 'gorc:loadbeat', 'routetabl
 const wideMap = matchMedia('(min-width: 1000px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-function drawMap(ride = false) {
+function drawMap() {
   const { width, height } = map.getBoundingClientRect();
   if (!width || !height) return;
   const layout = wideMap.matches ? 'wide' : 'tall';
@@ -202,15 +203,21 @@ function drawMap(ride = false) {
   const focused = document.activeElement?.getAttribute('data-station');
   map.replaceChildren(graphics, ...links);
   if (focused) links.find(link => link.getAttribute('data-station') === focused)?.focus({ preventScroll: true });
-  if (ride && route.length && !reducedMotion.matches) {
+  pauseTrain.hidden = !route.length || reducedMotion.matches;
+  if (!pauseTrain.hidden) {
     const journey = route.flatMap(({ edge, from }, index) => {
       const segment = points(edge);
       if (from !== edge.start) segment.reverse();
       return index ? segment.slice(1) : segment;
     });
     const train = svg('g', { 'aria-hidden': 'true', 'pointer-events': 'none' });
-    const motion = svg('animateMotion', { begin: 'indefinite', path: roundedPath(journey), dur: '4s', rotate: 'auto' });
-    motion.addEventListener('endEvent', () => train.remove(), { once: true });
+    const motion = svg('animateMotion', {
+      begin: 'indefinite',
+      path: roundedPath(journey),
+      dur: `${2 + route.length * 1.1}s`,
+      repeatCount: 'indefinite',
+      rotate: 'auto',
+    });
     train.append(
       svg('rect', { x: -17, y: -8, width: 34, height: 16, rx: 5, fill: '#fff', stroke: '#14120c', 'stroke-width': 3 }),
       svg('path', { d: 'M-9-3h5v5h-5zM-1-3h5v5h-5zM7-3h4v5h-4z', fill: '#14120c' }),
@@ -231,12 +238,20 @@ planner.addEventListener('change', showRoutes);
 showMap.addEventListener('click', () => {
   map.focus({ preventScroll: true });
   map.scrollIntoView({ block: 'start' });
-  drawMap(true);
+});
+pauseTrain.addEventListener('click', () => {
+  if (map.animationsPaused()) {
+    map.unpauseAnimations();
+    pauseTrain.textContent = 'Pause train';
+  } else {
+    map.pauseAnimations();
+    pauseTrain.textContent = 'Resume train';
+  }
 });
 map.removeAttribute('hidden');
 planner.hidden = false;
-new ResizeObserver(() => drawMap()).observe(map);
-reducedMotion.addEventListener('change', () => drawMap());
+new ResizeObserver(drawMap).observe(map);
+reducedMotion.addEventListener('change', drawMap);
 showRoutes();
 
 const filters = document.querySelector('#filters');
