@@ -1,5 +1,6 @@
 +++
 title = "Elasticsearch magic for IPython"
+description = "An IPython extension for querying Elasticsearch, with an example notebook."
 date = 2015-12-14T05:00:16-05:00
 +++
 

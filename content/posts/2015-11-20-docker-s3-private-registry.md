@@ -1,5 +1,6 @@
 +++
 title = "Docker S3-Backed Private Registry On Every Host"
+description = "How RealScout ran private Docker registries on each host with storage in Amazon S3."
 date = 2015-11-20T02:04:18-05:00
 +++
 

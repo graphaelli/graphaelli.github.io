@@ -1,6 +1,7 @@
 +++
 menu = 'main'
 title = 'About'
+description = "About Gil Raphaelli and where to find him online."
 meta = false
 url = '/about'
 +++

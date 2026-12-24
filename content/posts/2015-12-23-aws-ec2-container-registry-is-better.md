@@ -1,5 +1,6 @@
 +++
 title = "AWS EC2 Container Registry is Better"
+description = "Why RealScout switched to Amazon ECR and how to set IAM permissions for pulling and pushing images."
 date = 2015-12-23T00:00:16-05:00
 +++
 

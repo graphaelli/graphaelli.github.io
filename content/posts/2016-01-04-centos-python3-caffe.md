@@ -1,5 +1,6 @@
 +++
 title = "Caffe with Python3 on Centos 7 Install Notes"
+description = "A Dockerfile and build notes for running Caffe with Python 3 on CentOS 7."
 date = 2016-01-05T01:00:16-05:00
 +++
 

@@ -1,5 +1,6 @@
 +++
 title = "Docker Data Container Snapshots"
+description = "How RealScout packaged PostgreSQL snapshots into Docker images for development environments."
 date = 2015-11-13T17:10:18-05:00
 images = []
 tags = []

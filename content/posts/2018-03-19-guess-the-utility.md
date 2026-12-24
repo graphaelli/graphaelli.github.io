@@ -1,5 +1,6 @@
 +++
 title = "Guess the utility"
+description = "Three small Go programs recreate familiar command-line tools. Read the code and guess which ones."
 date = 2018-03-19T22:22:22-05:00
 +++
 

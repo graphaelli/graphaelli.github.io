@@ -4,5 +4,6 @@ title = 'g.raphaelli.com'
 theme = 'hugo-kiera'
 
 [params]
+  description = "Gil Raphaelli’s blog about software, infrastructure, and side projects."
   favicon = "/favicon.ico"
   customCSS = ["css/site.css"]

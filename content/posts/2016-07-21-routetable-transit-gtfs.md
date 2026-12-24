@@ -1,5 +1,6 @@
 +++
 title = "Routetable - transit scheduling with GTFS"
+description = "An experiment in building custom Philadelphia transit timetables from SEPTA schedule data."
 date = 2016-07-21T22:22:22-05:00
 +++
 
