@@ -21,6 +21,17 @@ test.describe('homepage', () => {
     for (const station of await stations.all()) {
       await expect(station).toBeInViewport({ ratio: 1 });
     }
+
+    const coveredLabels = await map.evaluate(svg => {
+      const signs = [...svg.querySelectorAll('.line-sign')].map(sign => sign.getBoundingClientRect());
+      return [...svg.querySelectorAll('a tspan')].filter(label => {
+        const row = label.getBoundingClientRect();
+        return signs.some(sign =>
+          sign.left < row.right && sign.right > row.left && sign.top < row.bottom && sign.bottom > row.top
+        );
+      }).map(label => label.textContent);
+    });
+    expect(coveredLabels).toEqual([]);
   });
 
   test('runs trains on all four lines and lets visitors pause them', async ({ page }) => {

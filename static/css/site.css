@@ -184,7 +184,8 @@ button, select, input { font: inherit; color: inherit; }
   .nav .brand { font-size: 17px; }
   .intro { padding-top: 20px; }
   .map text { font-size: 14px; }
-  .map .map-line-label { font-size: 12px; }
+  .map .line-sign { height: 14px; transform: translateY(6px); }
+  .map .map-line-label { font-size: 12px; transform: translateY(-1px); }
 }
 
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 26px; }
