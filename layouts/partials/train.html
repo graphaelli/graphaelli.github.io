@@ -1,0 +1,51 @@
+<svg class="train" viewBox="0 0 1360 190" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#f7f7f4"/><stop offset="1" stop-color="#b9bcbd"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#17395f"/><stop offset="1" stop-color="#4d86ad"/>
+    </linearGradient>
+    <g id="windows" fill="url(#glass)">
+      <rect width="62" height="46" rx="5"/>
+      <path d="M10 46 32 0h12L22 46z" fill="#fff" opacity=".22"/>
+    </g>
+    <g id="doors">
+      <rect width="50" height="112" rx="4" fill="#d9dbda" stroke="#8b8e8e" stroke-width="2"/>
+      <path d="M25 0v112" stroke="#8b8e8e" stroke-width="2"/>
+      <rect x="6" y="10" width="14" height="44" rx="3" fill="url(#glass)"/>
+      <rect x="30" y="10" width="14" height="44" rx="3" fill="url(#glass)"/>
+    </g>
+    <g id="wheel">
+      <circle r="13" fill="#14120c"/><circle r="5" fill="#8b8c88"/>
+    </g>
+    <g id="chassis">
+      <path d="M20 150h380v14H20z" fill="#2b2820"/>
+      <use href="#wheel" x="60" y="160"/><use href="#wheel" x="110" y="160"/>
+      <use href="#wheel" x="310" y="160"/><use href="#wheel" x="360" y="160"/>
+    </g>
+    <g id="passenger">
+      <use href="#chassis"/>
+      <path d="M8 22h414q8 0 8 8v120H0V30q0-8 8-8z" fill="url(#steel)"/>
+      <path d="M0 112h430v16H0z" fill="#0a4fb3"/>
+      <path d="M0 128h430v6H0z" fill="#d42a17"/>
+      <use href="#windows" x="18" y="46"/><use href="#windows" x="150" y="46"/>
+      <use href="#windows" x="282" y="46"/><use href="#windows" x="358" y="46"/>
+      <use href="#doors" x="90" y="38"/><use href="#doors" x="222" y="38"/>
+    </g>
+  </defs>
+  <use href="#passenger" x="-430"/>
+  <use href="#passenger" x="10"/>
+  <use href="#passenger" x="450"/>
+  <g transform="translate(890)">
+    <use href="#chassis"/>
+    <path d="M8 22h360q40 2 54 70l8 58H0V30q0-8 8-8z" fill="url(#steel)"/>
+    <path d="M0 112h425l3 16H0z" fill="#0a4fb3"/>
+    <path d="M0 128h428v6H0z" fill="#d42a17"/>
+    <use href="#windows" x="18" y="46"/><use href="#windows" x="150" y="46"/>
+    <use href="#windows" x="282" y="46"/>
+    <use href="#doors" x="90" y="38"/><use href="#doors" x="222" y="38"/>
+    <path d="M350 46h22q18 4 27 46h-49z" fill="url(#glass)"/>
+    <circle cx="416" cy="140" r="6" fill="#fff6c9"/>
+  </g>
+</svg>

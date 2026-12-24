@@ -23,6 +23,12 @@ for (const { name, path, title } of pages) {
     expect(response?.ok()).toBe(true);
     await expect(page).toHaveTitle(path === '/' ? title : `${title} - g.raphaelli.com`);
     await expect(page.getByRole('main')).toBeVisible();
+    if (name === 'home') {
+      await expect(page.getByRole('form', { name: 'Trip planner' }).getByRole('button', { name: /6 stops, 1 transfer/ })).toBeVisible();
+    }
+    if (name === 'post-with-code') {
+      await expect(page.getByRole('button', { name: 'Copy docker code' }).first()).toBeVisible();
+    }
     await screenshot(page, name, { testInfo, fullPage: true });
   });
 }

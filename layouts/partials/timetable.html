@@ -1,0 +1,47 @@
+{{ $lines := hugo.Data.transit.lines }}
+{{ $postLines := dict }}
+{{ range $line := $lines }}
+  {{ if ne $line.id "walk" }}
+    {{ range $line.stations }}
+      {{ with (index hugo.Data.transit.stations .).post }}
+        {{ $postLines = merge $postLines (dict . (append $line (index $postLines . | default slice))) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<div class="section-head">
+  {{ if eq .title "Timetable" }}<h2 id="timetable-title">{{ .title }}</h2>{{ else }}<h1 id="timetable-title">{{ .title }}</h1>{{ end }}
+  {{ if eq .title "Timetable" }}
+    <div class="filters" id="filters" role="group" aria-label="Filter posts by line" hidden>
+      <button type="button" data-filter="" aria-pressed="true">All lines</button>
+      {{ range $lines }}
+        {{ if ne .id "walk" }}<button type="button" class="line-{{ .id }}" data-filter="{{ .id }}" aria-pressed="false">{{ .name }}</button>{{ end }}
+      {{ end }}
+    </div>
+  {{ end }}
+</div>
+{{ range (where .pages "Params.meta" "!=" false).GroupByDate "2006" }}
+  <div class="year">
+    <h2>{{ .Key }}</h2>
+    <ul>
+      {{ range .Pages }}
+        {{ $servedBy := index $postLines (path.Base .Path) }}
+        <li data-lines="{{ range $servedBy }}{{ .id }} {{ end }}">
+          <a href="{{ .RelPermalink }}">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+            <div>
+              <h3>{{ if .Draft }}Draft: {{ end }}{{ .Title }}</h3>
+              {{ with .Description | default (.Summary | plainify | htmlUnescape | truncate 130) }}<p>{{ . }}</p>{{ end }}
+            </div>
+            <div class="tags">
+              {{ range $servedBy }}<span class="pill line-{{ .id }}">{{ .name }}</span>
+              {{ else }}<span class="pill line-foot">On foot</span>{{ end }}
+            </div>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+{{ else }}
+  <p>No posts yet.</p>
+{{ end }}

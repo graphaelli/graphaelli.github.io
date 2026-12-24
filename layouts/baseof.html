@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <title>{{ if not .IsHome }}{{ .Title }} - {{ end }}{{ site.Title }}</title>
+  {{ partial "meta.html" . }}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  {{ if .IsHome }}
+    <script type="module" src="{{ "js/home.js" | relURL }}"></script>
+  {{ else if and .IsPage (ne .Params.meta false) }}
+    <script type="module" src="{{ "js/article.js" | relURL }}"></script>
+  {{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <a href="{{ if .IsHome }}#posts{{ else }}{{ "posts/" | relURL }}{{ end }}"{{ if eq .RelPermalink ("/posts/" | relURL) }} aria-current="page"{{ end }}>Posts</a>
+    <a href="{{ "/" | relURL }}#guess">Quiz</a>
+    <a href="{{ "/" | relURL }}#code">Code</a>
+    <a href="{{ if .IsHome }}#about{{ else }}{{ "about/" | relURL }}{{ end }}"{{ if eq .RelPermalink ("/about/" | relURL) }} aria-current="page"{{ end }}>About</a>
+  </nav>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "end-of-line.html" . }}
+</body>
+</html>
