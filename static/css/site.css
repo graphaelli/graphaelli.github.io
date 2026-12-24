@@ -1,3 +1,5 @@
-#home pre {
-  overflow-x: auto;
+@media (max-width: 800px) {
+  #home pre {
+    overflow-x: auto;
+  }
 }
