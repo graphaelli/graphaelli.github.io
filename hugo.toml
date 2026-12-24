@@ -5,3 +5,4 @@ theme = 'hugo-kiera'
 
 [params]
   favicon = "/favicon.ico"
+  customCSS = ["css/site.css"]
