@@ -1,21 +1,19 @@
-{{ $lines := hugo.Data.transit.lines }}
+{{ $lines := where hugo.Data.transit.lines "id" "ne" "walk" }}
 {{ $postLines := dict }}
 {{ range $line := $lines }}
-  {{ if ne $line.id "walk" }}
-    {{ range $line.stations }}
-      {{ with (index hugo.Data.transit.stations .).post }}
-        {{ $postLines = merge $postLines (dict . (append $line (index $postLines . | default slice))) }}
-      {{ end }}
+  {{ range $line.stations }}
+    {{ with (index hugo.Data.transit.stations .).post }}
+      {{ $postLines = merge $postLines (dict . (append $line (index $postLines . | default slice))) }}
     {{ end }}
   {{ end }}
 {{ end }}
 <div class="section-head">
-  {{ if eq .title "Timetable" }}<h2 id="timetable-title">{{ .title }}</h2>{{ else }}<h1 id="timetable-title">{{ .title }}</h1>{{ end }}
-  {{ if eq .title "Timetable" }}
+  {{ if .isHome }}<h2 id="timetable-title">{{ .title }}</h2>{{ else }}<h1 id="timetable-title">{{ .title }}</h1>{{ end }}
+  {{ if .isHome }}
     <div class="filters" id="filters" role="group" aria-label="Filter posts by line" hidden>
       <button type="button" data-filter="" aria-pressed="true">All lines</button>
       {{ range $lines }}
-        {{ if ne .id "walk" }}<button type="button" class="line-{{ .id }}" data-filter="{{ .id }}" aria-pressed="false">{{ .name }}</button>{{ end }}
+        <button type="button" class="line-{{ .id }}" data-filter="{{ .id }}" aria-pressed="false">{{ .name }}</button>
       {{ end }}
     </div>
   {{ end }}

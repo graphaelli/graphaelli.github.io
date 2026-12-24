@@ -2,9 +2,9 @@
   "lines": [
     { "id": "container", "name": "Container Line", "stations": ["caffe", "ec2", "ecr", "registry", "snapshots", "decompose"], "wide": [34, 14], "tall": [8, 49.5] },
     { "id": "python", "name": "Python Line", "stations": ["flickr", "caffe", "ipython", "routetable"], "wide": [86, 47], "tall": [58, 23] },
-    { "id": "elastic", "name": "Elastic Line", "stations": ["ipython", "recordings", "loadbeat"], "wide": [62, 86], "tall": [50, 79] },
-    { "id": "go", "name": "Go Line", "stations": ["decompose", "guess", "gorc", "loadbeat"], "wide": [10, 53], "tall": [8, 71.5] },
-    { "id": "walk", "name": "Walk", "stations": ["routetable", "job-search"] }
+    { "id": "elastic", "diagonalAfter": ["ipython"], "name": "Elastic Line", "stations": ["ipython", "recordings", "loadbeat"], "wide": [62, 86], "tall": [50, 79] },
+    { "id": "go", "diagonalAfter": ["gorc"], "name": "Go Line", "stations": ["decompose", "guess", "gorc", "loadbeat"], "wide": [10, 53], "tall": [8, 71.5] },
+    { "id": "walk", "diagonalAfter": ["routetable"], "name": "Walk", "stations": ["routetable", "job-search"] }
   ],
   "stations": {
     "flickr": { "project": "Flickr.API", "label": ["Flickr.API"], "wide": [95, 14, "top"], "tall": [58, 5, "right"] },

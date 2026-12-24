@@ -6,7 +6,7 @@
     </article>
   {{ else }}
     {{ $page := . }}
-    {{ $stations := hugo.Data.transit.stations }}
+    {{ $stations := partialCached "transit-stations.html" nil }}
     {{ $stationID := "" }}
     {{ range $id, $station := $stations }}
       {{ if eq $station.post (path.Base $page.Path) }}{{ $stationID = $id }}{{ end }}
@@ -41,10 +41,8 @@
                 <li{{ if not $near }} class="distant-stop"{{ end }}>
                   {{ if eq $id $stationID }}
                     <span class="current-stop" aria-current="page">{{ delimit $stop.label " " }}</span>
-                  {{ else if $stop.post }}
-                    {{ with site.GetPage (printf "/posts/%s" $stop.post) }}<a href="{{ .RelPermalink }}">{{ delimit $stop.label " " }}</a>{{ end }}
                   {{ else }}
-                    <a href="https://github.com/graphaelli/{{ $stop.project }}">{{ delimit $stop.label " " }}</a>
+                    <a href="{{ $stop.url }}">{{ delimit $stop.label " " }}</a>
                   {{ end }}
                 </li>
               {{ end }}
@@ -94,13 +92,7 @@
           {{ range $neighbors }}
             {{ $line := .line }}
             <li class="line-{{ $line.id }}">
-              {{ if .stop.post }}
-                {{ with site.GetPage (printf "/posts/%s" .stop.post) }}
-                  <a href="{{ .RelPermalink }}"><span class="pill">{{ $line.name }}</span><strong>{{ .Title }}</strong></a>
-                {{ end }}
-              {{ else }}
-                <a href="https://github.com/graphaelli/{{ .stop.project }}"><span class="pill">{{ $line.name }}</span><strong>{{ .stop.project }}</strong></a>
-              {{ end }}
+              <a href="{{ .stop.url }}"><span class="pill">{{ $line.name }}</span><strong>{{ .stop.title }}</strong></a>
             </li>
           {{ else }}
             <li class="line-go"><a href="{{ "posts/" | relURL }}"><strong>All posts</strong></a></li>

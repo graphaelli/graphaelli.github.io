@@ -1,18 +1,6 @@
 {{ define "main" }}
   {{ $transit := hugo.Data.transit }}
-  {{ $stations := dict }}
-  {{ range $id, $station := $transit.stations }}
-    {{ if $station.post }}
-      {{ $path := printf "/posts/%s" $station.post }}
-      {{ with site.GetPage $path }}
-        {{ $stations = merge $stations (dict $id (merge $station (dict "title" .Title "url" .RelPermalink))) }}
-      {{ else }}
-        {{ errorf "Transit station %q refers to missing page %q" $id $path }}
-      {{ end }}
-    {{ else }}
-      {{ $stations = merge $stations (dict $id (merge $station (dict "title" $station.project "url" (printf "https://github.com/graphaelli/%s" $station.project)))) }}
-    {{ end }}
-  {{ end }}
+  {{ $stations := partialCached "transit-stations.html" nil }}
   <section class="hero" aria-labelledby="intro-title">
     <div class="stage">
       <div class="intro">
@@ -26,7 +14,7 @@
   </section>
 
   <section class="band" id="posts" aria-labelledby="timetable-title">
-    {{ partial "timetable.html" (dict "title" "Timetable" "pages" (site.GetPage "/posts").RegularPages) }}
+    {{ partial "timetable.html" (dict "title" "Timetable" "isHome" true "pages" (site.GetPage "/posts").RegularPages) }}
   </section>
 
   {{ partial "quiz.html" . }}

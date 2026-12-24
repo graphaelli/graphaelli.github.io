@@ -127,7 +127,7 @@ button, select, input { font: inherit; color: inherit; }
 .nav [aria-current] { color: var(--yellow); }
 .nav :focus-visible, .quiz :focus-visible { outline-color: var(--yellow); }
 
-.hero, .terminal {
+.hero, .terminal, .article-header, .article-next {
   color-scheme: light;
   background: var(--yellow);
   color: var(--black);
@@ -287,12 +287,6 @@ button, select, input { font: inherit; color: inherit; }
   --rail-width: clamp(44px, 6.4vw, 96px);
   --article-line: var(--line, var(--black));
   --code-bg: #272822;
-}
-
-.article-header, .article-next {
-  background: var(--yellow);
-  color: var(--black);
-  color-scheme: light;
 }
 
 .article-title { padding: clamp(34px, 5vw, 64px) var(--article-gutter) 0; }

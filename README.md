@@ -36,7 +36,8 @@ npx playwright install --only-shell chromium
 npm test
 ```
 
-The tests run Hugo's local server in production mode and capture five pages at desktop and mobile widths.
+The tests check the map geometry with Node, then run Hugo in production mode and capture five pages
+at desktop and mobile widths.
 Connect the repository to the [Visualtests GitHub App](https://github.com/apps/visualtests-dev).
 Set the repository Actions variable `VISUALTESTS_ENABLED` to `true` to upload from `main` and
 same-repository pull requests. Runs on `main` establish the baseline.
