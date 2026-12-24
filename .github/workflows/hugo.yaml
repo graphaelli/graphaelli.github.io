@@ -95,7 +95,10 @@ jobs:
           npx playwright install --with-deps --only-shell chromium
           npm test
       - uses: visualtests-dev/action/upload@97c3cc2215c41fe1395476259e0df092bbec23fc
-        if: vars.VISUALTESTS_ENABLED == 'true'
+        if: >-
+          vars.VISUALTESTS_ENABLED == 'true' ||
+          (github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name != github.repository)
         with:
           suite: site
           working-directory: tests/visual

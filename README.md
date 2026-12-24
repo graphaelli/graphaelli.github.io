@@ -40,11 +40,12 @@ npm test
 ```
 
 The tests run Hugo's local server in production mode and capture five pages at desktop and mobile widths.
-To upload screenshots, connect the repository to the
-[Visualtests GitHub App](https://github.com/apps/visualtests-dev) and set the repository Actions
-variable `VISUALTESTS_ENABLED` to `true`. Runs on `main` establish the baseline. For fork PRs, also
-enable **Allow fork PR uploads** in the repository's Visualtests settings. Fork previews post an
-advisory check and a review link on the pull request.
+Connect the repository to the [Visualtests GitHub App](https://github.com/apps/visualtests-dev).
+Set the repository Actions variable `VISUALTESTS_ENABLED` to `true` to upload from `main` and
+same-repository pull requests. Runs on `main` establish the baseline.
+
+For fork PRs, the **Allow fork PR uploads** setting in Visualtests controls uploads. Fork previews
+post an advisory check and a review link on the pull request.
 
 ---
 
