@@ -40,10 +40,11 @@ npm test
 ```
 
 The tests run Hugo's local server in production mode and capture five pages at desktop and mobile widths.
-The Hugo site workflow uploads to the
-[Visualtests GitHub App](https://github.com/apps/visualtests-dev). Runs on `main` establish the
-baseline. To preview changes from forks, enable **Allow fork PR uploads** in the repository's
-Visualtests settings. Fork previews post an advisory check and a review link on the pull request.
+To upload screenshots, connect the repository to the
+[Visualtests GitHub App](https://github.com/apps/visualtests-dev) and set the repository Actions
+variable `VISUALTESTS_ENABLED` to `true`. Runs on `main` establish the baseline. For fork PRs, also
+enable **Allow fork PR uploads** in the repository's Visualtests settings. Fork previews post an
+advisory check and a review link on the pull request.
 
 ---
 

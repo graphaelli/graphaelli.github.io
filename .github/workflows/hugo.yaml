@@ -95,6 +95,7 @@ jobs:
           npx playwright install --with-deps --only-shell chromium
           npm test
       - uses: visualtests-dev/action/upload@97c3cc2215c41fe1395476259e0df092bbec23fc
+        if: vars.VISUALTESTS_ENABLED == 'true'
         with:
           suite: site
           working-directory: tests/visual
