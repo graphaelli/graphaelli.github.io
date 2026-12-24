@@ -1,0 +1,36 @@
+{{ define "main" }}
+  {{ $transit := hugo.Data.transit }}
+  {{ $stations := partialCached "transit-stations.html" nil }}
+  <section class="hero" aria-labelledby="intro-title">
+    <div class="stage">
+      <div class="intro">
+        <h1 id="intro-title">Gil Raphaelli</h1>
+        <p>Follow the lines to explore my posts and open source projects.</p>
+        <button class="pause-trains" id="pause-trains" type="button" hidden>Pause trains</button>
+      </div>
+      <svg class="map" id="map" role="group" aria-label="Map of posts and projects on four transit lines" hidden></svg>
+    </div>
+    <script type="application/json" id="transit-data">{{ dict "stations" $stations "lines" $transit.lines | jsonify | safeJS }}</script>
+  </section>
+
+  <section class="band" id="posts" aria-labelledby="timetable-title">
+    {{ partial "timetable.html" (dict "title" "Timetable" "isHome" true "pages" (site.GetPage "/posts").RegularPages) }}
+  </section>
+
+  {{ partial "quiz.html" . }}
+
+  <section class="band" id="code" aria-labelledby="code-title">
+    <h2 id="code-title">Code</h2>
+    <ul class="repos">
+      {{ range $transit.projects }}
+        <li class="line-{{ .line }}">
+          <a href="https://github.com/graphaelli/{{ .name }}">
+            <h3>{{ .name }}</h3>
+            <p>{{ .description }}</p>
+            <strong>{{ .language }}</strong>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

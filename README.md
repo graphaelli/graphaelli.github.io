@@ -1,20 +1,17 @@
 # g.raphaelli.com
 
-Personal blog powered by [Hugo](https://gohugo.io/) and the [hugo-kiera](https://github.com/funkydan2/hugo-kiera) theme, deployed automatically to GitHub Pages.
+Gil Raphaelli’s personal blog, built with [Hugo](https://gohugo.io/) and deployed to GitHub Pages.
 
 ---
 
 ## Prerequisites
 
-1. **Git Submodules**: Ensure theme submodules are checked out:
-   ```bash
-   git submodule update --init --recursive
-   ```
-2. **Hugo Extended**: If Hugo is not already on your path, install it using Go:
-   ```bash
-   go install -tags extended github.com/gohugoio/hugo@v0.168.0
-   ```
-   Ensure `~/go/bin` is in your `$PATH` (e.g. `export PATH="$HOME/go/bin:$PATH"` in `~/.zshrc`).
+**Hugo Extended**: If Hugo is not already on your path, install it using Go:
+```bash
+go install -tags extended github.com/gohugoio/hugo@v0.168.0
+```
+
+Ensure `~/go/bin` is in your `$PATH`.
 
 ---
 
@@ -39,7 +36,8 @@ npx playwright install --only-shell chromium
 npm test
 ```
 
-The tests run Hugo's local server in production mode and capture five pages at desktop and mobile widths.
+The tests check the map geometry with Node, then run Hugo in production mode and capture five pages
+at desktop and mobile widths.
 Connect the repository to the [Visualtests GitHub App](https://github.com/apps/visualtests-dev).
 Set the repository Actions variable `VISUALTESTS_ENABLED` to `true` to upload from `main` and
 same-repository pull requests. Runs on `main` establish the baseline.
@@ -52,6 +50,7 @@ post an advisory check and a review link on the pull request.
 ## Creating a New Post
 
 Posts live in the `content/posts/` directory.
+Every post appears in the timetable. To add a stop to the homepage map, add its post filename, label, and coordinates to `data/transit.json`, then add its key to the lines it serves.
 
 ### 1. Generate the post skeleton
 Use the `hugo new` command:

@@ -1,8 +1,9 @@
 baseURL = 'https://g.raphaelli.com/'
 locale = 'en-US'
 title = 'g.raphaelli.com'
-theme = 'hugo-kiera'
 
 [params]
-  favicon = "/favicon.ico"
-  customCSS = ["css/site.css"]
+  description = "Gil Raphaelli’s blog about software, infrastructure, and side projects."
+
+[markup.highlight]
+  style = "monokai"

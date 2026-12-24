@@ -19,10 +19,17 @@ const pages = [
 
 for (const { name, path, title } of pages) {
   test(name, async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const response = await page.goto(path);
     expect(response?.ok()).toBe(true);
     await expect(page).toHaveTitle(path === '/' ? title : `${title} - g.raphaelli.com`);
     await expect(page.getByRole('main')).toBeVisible();
+    if (name === 'home') {
+      await expect(page.getByRole('group', { name: 'Map of posts and projects on four transit lines' }).getByRole('link')).toHaveCount(14);
+    }
+    if (name === 'post-with-code') {
+      await expect(page.getByRole('button', { name: 'Copy docker code' }).first()).toBeVisible();
+    }
     await screenshot(page, name, { testInfo, fullPage: true });
   });
 }

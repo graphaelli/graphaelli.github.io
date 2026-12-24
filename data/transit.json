@@ -1,0 +1,33 @@
+{
+  "lines": [
+    { "id": "container", "name": "Container Line", "stations": ["caffe", "ec2", "ecr", "registry", "snapshots", "decompose"], "wide": [34, 14], "tall": [8, 49.5] },
+    { "id": "python", "name": "Python Line", "stations": ["flickr", "caffe", "ipython", "routetable"], "wide": [86, 47], "tall": [58, 23] },
+    { "id": "elastic", "diagonalAfter": ["ipython"], "name": "Elastic Line", "stations": ["ipython", "recordings", "loadbeat"], "wide": [62, 86], "tall": [50, 79] },
+    { "id": "go", "diagonalAfter": ["gorc"], "name": "Go Line", "stations": ["decompose", "guess", "gorc", "loadbeat"], "wide": [10, 53], "tall": [8, 71.5] },
+    { "id": "walk", "diagonalAfter": ["routetable"], "name": "Walk", "stations": ["routetable", "job-search"] }
+  ],
+  "stations": {
+    "flickr": { "project": "Flickr.API", "label": ["Flickr.API"], "wide": [95, 14, "top"], "tall": [58, 5, "right"] },
+    "caffe": { "post": "2016-01-04-centos-python3-caffe", "label": ["Caffe on CentOS"], "wide": [86, 30, "right"], "tall": [58, 15, "right"] },
+    "ipython": { "post": "2015-12-14-ipython-elasticsearch", "label": ["Elasticsearch", "magic"], "wide": [86, 62, "right"], "tall": [58, 31, "right"] },
+    "routetable": { "post": "2016-07-21-routetable-transit-gtfs", "label": ["Routetable"], "wide": [86, 82, "right"], "tall": [58, 44, "right"] },
+    "job-search": { "post": "2017-11-11-a-tech-job-search", "label": ["A tech job search"], "wide": [74, 94, "left"], "tall": [58, 55, "right"] },
+    "ec2": { "post": "2016-03-03-ec2-metadata-mock-docker", "label": ["EC2 metadata", "mock"], "wide": [74, 14, "top"], "tall": [8, 24, "right"] },
+    "ecr": { "post": "2015-12-23-aws-ec2-container-registry-is-better", "label": ["ECR is better"], "wide": [58, 14, "top"], "tall": [8, 34, "right"] },
+    "registry": { "post": "2015-11-20-docker-s3-private-registry", "label": ["Registry on", "every host"], "wide": [42, 14, "top"], "tall": [8, 44, "right"] },
+    "snapshots": { "post": "2015-11-13-docker-data-container-snapshots", "label": ["Data container", "snapshots"], "wide": [26, 14, "top"], "tall": [8, 55, "right"] },
+    "decompose": { "project": "decompose", "label": ["decompose"], "wide": [10, 14, "top"], "tall": [8, 66, "right"] },
+    "guess": { "post": "2018-03-19-guess-the-utility", "label": ["Guess the", "utility"], "wide": [10, 40, "right"], "tall": [8, 77, "right"] },
+    "gorc": { "project": "gorc", "label": ["gorc"], "wide": [10, 66, "right"], "tall": [8, 90, "bottom"] },
+    "loadbeat": { "project": "loadbeat", "label": ["loadbeat"], "wide": [24, 86, "bottom"], "tall": [50, 90, "right"] },
+    "recordings": { "post": "2023-12-02-meeting-recording-sharing-as-a-service", "label": ["Meeting", "recordings"], "wide": [46, 86, "bottom"], "tall": [50, 68, "right"] }
+  },
+  "projects": [
+    { "name": "routetable", "description": "Custom trip timetables from any GTFS feed, with SEPTA as the example.", "language": "Python", "line": "python" },
+    { "name": "ipython-elasticsearch", "description": "Query Elasticsearch from an IPython notebook.", "language": "Jupyter Notebook", "line": "elastic" },
+    { "name": "loadbeat", "description": "An HTTP load generator built as an Elastic Beat.", "language": "Go", "line": "elastic" },
+    { "name": "gorc", "description": "A pure Go interface for Apache ORC files.", "language": "Go", "line": "go" },
+    { "name": "decompose", "description": "Turns Docker Compose YAML into plain Docker commands.", "language": "Go", "line": "container" },
+    { "name": "Flickr.API", "description": "A Python interface to the Flickr API.", "language": "Python", "line": "python" }
+  ]
+}

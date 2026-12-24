@@ -1,0 +1,5 @@
+{{ define "main" }}
+  <section class="band archive" aria-labelledby="timetable-title">
+    {{ partial "timetable.html" (dict "title" .Title "pages" .RegularPages) }}
+  </section>
+{{ end }}

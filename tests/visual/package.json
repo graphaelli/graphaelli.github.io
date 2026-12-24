@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test"
+    "test": "node --test map-geometry.unit.mjs && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

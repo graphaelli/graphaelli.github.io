@@ -1,0 +1,42 @@
+<section class="band quiz" id="guess" aria-labelledby="quiz-title">
+  <h2 id="quiz-title">Guess the utility</h2>
+  <p class="quiz-intro">Three small Go programs, each a loose remake of a tool you already have. They all run the command you hand them, then exit with its exit code. What does each one add?</p>
+  <div class="questions" id="questions" hidden>
+    <div class="question" data-answer="timeout" data-explanation="It cancels the command when the clock runs out.">
+      <h3>Program 1</h3>
+      <pre><code>ctx := <b>WithTimeout</b>(limit)
+cmd := Command(ctx, args)
+cmd.Run()
+Exit(cmd.code)</code></pre>
+      <div class="answers">
+        {{ range slice "nohup" "timeout" "sleep" "watch" }}<button type="button">{{ . }}</button>{{ end }}
+      </div>
+      <p role="status">Pick one.</p>
+    </div>
+    <div class="question" data-answer="time" data-explanation="Wall clock, user and system time, plus peak memory.">
+      <h3>Program 2</h3>
+      <pre><code>start := <b>Now</b>()
+cmd.Run()
+Print(Since(start))
+Print(usage.<b>MaxRSS</b>,
+  usage.User, usage.Sys)
+Exit(cmd.code)</code></pre>
+      <div class="answers">
+        {{ range slice "top" "date" "strace" "time" }}<button type="button">{{ . }}</button>{{ end }}
+      </div>
+      <p role="status">Pick one.</p>
+    </div>
+    <div class="question" data-answer="ulimit" data-explanation="It caps address space at 128 MiB, like ulimit -v.">
+      <h3>Program 3</h3>
+      <pre><code><b>Setrlimit</b>(ADDRESS_SPACE,
+  134217728)
+cmd.Run()
+Exit(cmd.code)</code></pre>
+      <div class="answers">
+        {{ range slice "ulimit" "nice" "chroot" "free" }}<button type="button">{{ . }}</button>{{ end }}
+      </div>
+      <p role="status">Pick one.</p>
+    </div>
+  </div>
+  {{ with site.GetPage "/posts/2018-03-19-guess-the-utility" }}<p class="quiz-link">See the full Go programs in <a href="{{ .RelPermalink }}">the 2018 post</a>.</p>{{ end }}
+</section>

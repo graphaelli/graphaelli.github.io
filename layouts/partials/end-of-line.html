@@ -1,0 +1,23 @@
+{{ if .IsHome }}
+<footer class="terminal band" id="about">
+  <div class="terminal-info">
+    <div>
+      <h2>End of the line</h2>
+      {{ with site.GetPage "/posts/about" }}{{ .Content }}{{ end }}
+    </div>
+    <ul>
+      <li><a href="https://github.com/graphaelli">GitHub<span>graphaelli</span></a></li>
+      <li><a href="https://gitlab.com/graphaelli">GitLab<span>graphaelli</span></a></li>
+      <li><a href="https://www.linkedin.com/in/graphaelli">LinkedIn<span>graphaelli</span></a></li>
+      <li><a href="{{ "index.xml" | relURL }}">RSS<span>index.xml</span></a></li>
+    </ul>
+  </div>
+  {{ partial "train.html" . }}
+</footer>
+{{ else }}
+<footer class="page-footer band">
+  <a href="{{ "/" | relURL }}">Back to the map</a>
+  <a href="https://github.com/graphaelli">GitHub</a>
+  <a href="{{ "index.xml" | relURL }}">RSS</a>
+</footer>
+{{ end }}

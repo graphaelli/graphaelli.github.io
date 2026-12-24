@@ -1,0 +1,104 @@
+{{ define "main" }}
+  {{ if eq .Params.meta false }}
+    <article class="band reading">
+      <h1>{{ .Title }}</h1>
+      <div class="prose">{{ .Content }}</div>
+    </article>
+  {{ else }}
+    {{ $page := . }}
+    {{ $stations := partialCached "transit-stations.html" nil }}
+    {{ $stationID := "" }}
+    {{ range $id, $station := $stations }}
+      {{ if eq $station.post (path.Base $page.Path) }}{{ $stationID = $id }}{{ end }}
+    {{ end }}
+    {{ $lines := where hugo.Data.transit.lines "stations" "intersect" (slice $stationID) }}
+    {{ $primary := index $lines 0 }}
+    <article class="article line-{{ with $primary }}{{ .id }}{{ else }}foot{{ end }}">
+      <header class="article-header">
+        <div class="article-title">
+          <div class="article-meta">
+            {{ range where $lines "id" "ne" "walk" }}<span class="pill line-{{ .id }}">{{ .name }}</span>
+            {{ else }}<span class="pill line-foot">On foot</span>{{ end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            <span>{{ .ReadingTime }} min read</span>
+          </div>
+          <h1>{{ .Title }}</h1>
+          {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        </div>
+        <div class="article-strip">
+          <svg class="track-elbow" viewBox="0 0 48 158" aria-hidden="true">
+            <path d="M48 40H44Q14 40 14 70V158"/>
+          </svg>
+          <ol aria-label="Stops on this line">
+            {{ with $primary }}
+              {{ $ids := .stations }}
+              {{ range $i, $id := $ids }}
+                {{ $stop := index $stations $id }}
+                {{ $edges := slice }}
+                {{ if gt $i 0 }}{{ $edges = $edges | append (index $ids (sub $i 1)) }}{{ end }}
+                {{ if lt (add $i 1) (len $ids) }}{{ $edges = $edges | append (index $ids (add $i 1)) }}{{ end }}
+                {{ $near := or (eq $id $stationID) (in $edges $stationID) }}
+                <li{{ if not $near }} class="distant-stop"{{ end }}>
+                  {{ if eq $id $stationID }}
+                    <span class="current-stop" aria-current="page">{{ delimit $stop.label " " }}</span>
+                  {{ else }}
+                    <a href="{{ $stop.url }}">{{ delimit $stop.label " " }}</a>
+                  {{ end }}
+                </li>
+              {{ end }}
+            {{ else }}
+              <li><span class="current-stop" aria-current="page">{{ .Title }}</span></li>
+            {{ end }}
+          </ol>
+        </div>
+      </header>
+
+      <div class="article-grid">
+        <div class="article-rail" aria-hidden="true"><span class="reading-train"></span></div>
+        {{ $toc := .TableOfContents }}
+        {{ if in $toc "<li>" }}
+          <aside class="article-stops" aria-label="Stops in this post">
+            <div>
+              <strong>Stops in this post</strong>
+              {{ $toc }}
+            </div>
+          </aside>
+        {{ end }}
+        <div class="prose">
+          {{ .Content }}
+        </div>
+      </div>
+
+      {{ $neighbors := slice }}
+      {{ $seen := slice }}
+      {{ range $line := $lines }}
+        {{ range $index, $id := $line.stations }}
+          {{ if eq $id $stationID }}
+            {{ range slice (sub $index 1) (add $index 1) }}
+              {{ if and (ge . 0) (lt . (len $line.stations)) }}
+                {{ $neighbor := index $line.stations . }}
+                {{ if not (in $seen $neighbor) }}
+                  {{ $seen = $seen | append $neighbor }}
+                  {{ $neighbors = $neighbors | append (dict "stop" (index $stations $neighbor) "line" $line) }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      <section class="article-next" aria-labelledby="where-next">
+        <h2 id="where-next">Where next?</h2>
+        <ul>
+          {{ range $neighbors }}
+            {{ $line := .line }}
+            <li class="line-{{ $line.id }}">
+              <a href="{{ .stop.url }}"><span class="pill">{{ $line.name }}</span><strong>{{ .stop.title }}</strong></a>
+            </li>
+          {{ else }}
+            <li class="line-go"><a href="{{ "posts/" | relURL }}"><strong>All posts</strong></a></li>
+          {{ end }}
+        </ul>
+      </section>
+    </article>
+  {{ end }}
+{{ end }}
