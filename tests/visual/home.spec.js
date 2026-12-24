@@ -5,58 +5,33 @@ test.describe('homepage', () => {
     await page.goto('/');
   });
 
-  test('enforces the transfer limit and lets visitors exclude walking', async ({ page }) => {
-    const planner = page.getByRole('form', { name: 'Trip planner' });
-    await expect(planner.getByRole('button', { name: /6 stops, 1 transfer/ })).toBeVisible();
-    await expect(planner.getByRole('button', { name: /7 stops, 3 transfers/ })).toBeVisible();
-
-    await planner.getByRole('radio', { name: '0', exact: true }).check();
-    await expect(planner.getByRole('paragraph').getByText('No trip with at most 0 transfers. The best takes 1.')).toBeVisible();
-    await planner.getByRole('radio', { name: '1', exact: true }).check();
-    await expect(planner.getByRole('button', { name: /6 stops, 1 transfer/ })).toBeVisible();
-    await expect(planner.getByRole('button', { name: /3 transfers/ })).toHaveCount(0);
-
-    await planner.getByLabel('To', { exact: true }).selectOption('job-search');
-    await expect(planner.getByRole('button', { name: /Walk.*7 stops, 1 transfer/ })).toBeVisible();
-    await planner.getByRole('checkbox').uncheck();
-    await expect(planner.getByRole('paragraph').getByText('No route between those stops. Try allowing walking.')).toBeVisible();
-
-    await planner.getByLabel('To', { exact: true }).selectOption('snapshots');
-    await expect(planner.getByRole('paragraph').getByText('You’re already there.')).toBeVisible();
+  test('fits the station map in the initial viewport', async ({ page }) => {
+    const map = page.getByRole('group', { name: 'Map of posts and projects on four transit lines' });
+    await expect(map.getByRole('link')).toHaveCount(14);
+    await expect(map).toBeInViewport({ ratio: 1 });
   });
 
-  test('loops the selected route on load and respects reduced motion', async ({ page }) => {
+  test('runs trains on all four lines and lets visitors pause them', async ({ page }) => {
     const map = page.getByRole('group', { name: 'Map of posts and projects on four transit lines' });
-    const planner = page.getByRole('form', { name: 'Trip planner' });
-    const motion = map.locator('animateMotion');
-    await expect(motion).toHaveAttribute('repeatCount', 'indefinite');
-    const initialPath = await motion.getAttribute('path');
-    const train = map.locator('g:has(animateMotion)');
-    const position = () => train.evaluate(node => {
-      const { e: x, f: y } = node.getCTM();
+    const motions = map.locator('animateMotion[repeatCount="indefinite"]');
+    await expect(motions).toHaveCount(4);
+    const positions = () => motions.evaluateAll(nodes => nodes.map(node => {
+      const { e: x, f: y } = node.parentElement.getCTM();
       return [x, y];
-    });
-    const start = await position();
-    await expect.poll(position).not.toEqual(start);
+    }));
+    const start = await positions();
+    await expect.poll(async () => (await positions()).every(([x, y], index) =>
+      Math.hypot(x - start[index][0], y - start[index][1]) > 1
+    )).toBe(true);
 
-    const pause = planner.getByRole('button', { name: 'Pause train' });
-    const resume = planner.getByRole('button', { name: 'Resume train' });
-    await pause.click();
+    await page.getByRole('button', { name: 'Pause trains' }).click();
     expect(await map.evaluate(node => node.animationsPaused())).toBe(true);
-    await resume.click();
+    await page.getByRole('button', { name: 'Resume trains' }).click();
     expect(await map.evaluate(node => node.animationsPaused())).toBe(false);
 
-    const route = planner.getByRole('button', { name: /7 stops, 3 transfers/ });
-    await route.click();
-    await expect(route).toHaveAttribute('aria-pressed', 'true');
-    await expect(motion).not.toHaveAttribute('path', initialPath);
-    await expect(motion).toHaveAttribute('repeatCount', 'indefinite');
-
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(train).toHaveCount(0);
-    await route.click();
-    await expect(train).toHaveCount(0);
-    await expect(pause).toBeHidden();
+    await expect(motions).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Pause trains' })).toBeHidden();
   });
 
   test('filters the timetable and navigates from a station link', async ({ page }) => {

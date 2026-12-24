@@ -17,42 +17,10 @@
     <div class="stage">
       <div class="intro">
         <h1 id="intro-title">Gil Raphaelli</h1>
-        <p>Every stop on this map is a post or an open source project. Pick two and ride.</p>
+        <p>Follow the lines to explore my posts and open source projects.</p>
+        <button class="pause-trains" id="pause-trains" type="button" hidden>Pause trains</button>
       </div>
-      <svg class="map" id="map" role="group" aria-label="Map of posts and projects on four transit lines" tabindex="-1" hidden></svg>
-      <form class="plan" id="planner" aria-label="Trip planner" hidden>
-        <div class="controls">
-          <div>
-            <label for="from">From</label>
-            <select id="from">
-              {{ range $id, $station := $stations }}
-                <option value="{{ $id }}"{{ if eq $id "snapshots" }} selected{{ end }}>{{ $station.title }}</option>
-              {{ end }}
-            </select>
-          </div>
-          <div>
-            <label for="to">To</label>
-            <select id="to">
-              {{ range $id, $station := $stations }}
-                <option value="{{ $id }}"{{ if eq $id "routetable" }} selected{{ end }}>{{ $station.title }}</option>
-              {{ end }}
-            </select>
-          </div>
-          <fieldset>
-            <legend>Transfers, at most</legend>
-            <div class="segments">
-              {{ range seq 0 3 }}<label><input type="radio" name="transfers" value="{{ . }}"{{ if eq . 3 }} checked{{ end }}>{{ . }}</label>{{ end }}
-            </div>
-          </fieldset>
-          <label class="walk"><input type="checkbox" id="walk" checked>I’ll walk pretty far to a stop</label>
-        </div>
-        <div id="service-message" role="status" class="sr-only"></div>
-        <div class="routes" id="routes"></div>
-        <div class="map-controls">
-          <button class="show-map" id="show-map" type="button">Show on map ↑</button>
-          <button class="pause-train" id="pause-train" type="button">Pause train</button>
-        </div>
-      </form>
+      <svg class="map" id="map" role="group" aria-label="Map of posts and projects on four transit lines" hidden></svg>
     </div>
     <script type="application/json" id="transit-data">{{ dict "stations" $stations "lines" $transit.lines | jsonify | safeJS }}</script>
   </section>

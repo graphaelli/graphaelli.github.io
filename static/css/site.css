@@ -139,77 +139,11 @@ button, select, input { font: inherit; color: inherit; }
   margin-inline: auto;
 }
 
-.intro { padding: 32px var(--gutter) 20px; }
-.intro h1 { font-size: clamp(40px, 5.2vw, 60px); }
-.intro p { max-width: 33em; margin-top: 10px; font-size: 18px; line-height: 1.4; }
-
-.map { display: block; width: 100%; height: clamp(650px, 192vw, 790px); overflow: hidden; }
-.map text { font: 600 16px "Barlow Semi Condensed", Barlow, sans-serif; fill: var(--black); }
-.map .map-line-label { fill: white; font-size: 14px; }
-.map a:hover text, .map a:focus-visible text { text-decoration: underline; }
-.map .route-track { fill: none; stroke: var(--line); stroke-width: 12; stroke-linecap: round; }
-.map .route-halo { stroke: #fff; stroke-width: 24; }
-.map .line-walk:not(.route-halo) { stroke-width: 7; stroke-dasharray: 0 13; }
-.map .line-sign { fill: var(--line); }
-
-.plan { padding: 8px var(--gutter) 40px; }
-.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; align-items: end; }
-.controls label, .controls legend { font-size: 15px; font-weight: 600; }
-.controls select {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  margin-top: 3px;
-  padding-inline: 8px;
-  border: 2px solid var(--black);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--black);
-  font-size: 16px;
-}
-
-.controls fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
-.controls legend { padding: 0; }
-.segments { display: flex; margin-top: 3px; border: 2px solid var(--black); border-radius: 4px; background: #fff; }
-.segments label { flex: 1; position: relative; text-align: center; line-height: 40px; cursor: pointer; }
-.segments label + label { border-left: 2px solid var(--black); }
-.segments input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.segments label:has(:checked) { background: var(--black); color: #fff; }
-.segments label:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: -3px; }
-.walk { display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; }
-.walk input { width: 22px; height: 22px; accent-color: var(--black); margin: 0; flex: none; }
-.routes { display: grid; gap: 6px; margin-top: 12px; }
-.routes button {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px 7px;
-  width: 100%;
-  min-height: 44px;
-  padding: 7px 6px;
-  border: 0;
-  border-top: 2px solid var(--black);
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-}
-.routes button[aria-pressed="true"] { background: #fff; }
-.route-count { margin-left: auto; font-size: 15px; font-weight: 500; }
-.routes p { border-top: 2px solid var(--black); padding: 10px 6px; font-weight: 500; }
-.show-map {
-  min-height: 44px;
-  margin-top: 12px;
-  padding: 0 12px;
-  border: 2px solid var(--black);
-  border-radius: 4px;
-  background: transparent;
-  font-weight: 600;
-  cursor: pointer;
-}
-.show-map:hover { background: #fff; }
-.map-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-.pause-train {
-  padding: 0 6px;
+.intro { padding: 24px var(--gutter) 0; }
+.intro h1 { font-size: clamp(36px, 5.2vw, 60px); }
+.intro p { max-width: 30em; margin-top: 8px; font-size: 18px; line-height: 1.4; }
+.pause-trains {
+  padding: 0;
   min-height: 44px;
   border: 0;
   background: transparent;
@@ -219,22 +153,35 @@ button, select, input { font: inherit; color: inherit; }
   cursor: pointer;
 }
 
-@media (min-width: 1000px) {
-  .stage:has(.map:not([hidden])) :is(.map, .intro, .plan) { grid-area: 1 / 1; }
-  .map { height: 710px; }
-  .intro, .plan { justify-self: center; z-index: 1; width: min(52%, 640px); padding-inline: 0; }
-  .intro { align-self: start; }
-  .stage:has(.map:not([hidden])) .intro { padding-block: 0; margin-top: 154px; }
-  .plan { align-self: start; padding-block: 0; margin-top: 293px; }
-  .show-map { display: none; }
+.map {
+  display: block;
+  width: min(100%, 540px);
+  height: clamp(480px, calc(100svh - 222px), 610px);
+  margin-inline: auto;
+  overflow: hidden;
 }
-@media (1000px <= width <= 1100px) {
-  .plan { width: 48%; }
+.map text { font: 600 16px "Barlow Semi Condensed", Barlow, sans-serif; fill: var(--black); }
+.map .map-line-label { fill: white; font-size: 14px; }
+.map a:hover text, .map a:focus-visible text { text-decoration: underline; }
+.map .route-track { fill: none; stroke: var(--line); stroke-width: 12; stroke-linecap: round; }
+.map .route-track.line-walk { stroke-width: 7; stroke-dasharray: 0 13; }
+.map .line-sign, .map .train-windows { fill: var(--line); }
+
+@media (min-width: 1000px) {
+  .map { width: 100%; height: clamp(400px, calc(100svh - 112px), 650px); }
+  .stage:has(.map:not([hidden])) :is(.map, .intro) { grid-area: 1 / 1; }
+  .stage:has(.map:not([hidden])) .intro {
+    place-self: center;
+    z-index: 1;
+    width: min(52%, 640px);
+    padding: 0;
+    pointer-events: none;
+  }
+  .intro :is(h1, p, button) { pointer-events: auto; }
 }
 @media (max-width: 365px) {
   .map text { font-size: 14px; }
   .map .map-line-label { font-size: 12px; }
-  .controls { grid-template-columns: minmax(0, 1fr); }
 }
 
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 26px; }
