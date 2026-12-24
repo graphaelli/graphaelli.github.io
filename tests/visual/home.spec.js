@@ -11,6 +11,18 @@ test.describe('homepage', () => {
     await expect(map).toBeInViewport({ ratio: 1 });
   });
 
+  test('fits the map and its station labels on a 320 by 700 viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.evaluate(() => document.fonts.ready);
+    const map = page.getByRole('group', { name: 'Map of posts and projects on four transit lines' });
+    const stations = map.getByRole('link');
+    await expect(stations).toHaveCount(14);
+    await expect(map).toBeInViewport({ ratio: 1 });
+    for (const station of await stations.all()) {
+      await expect(station).toBeInViewport({ ratio: 1 });
+    }
+  });
+
   test('runs trains on all four lines and lets visitors pause them', async ({ page }) => {
     const map = page.getByRole('group', { name: 'Map of posts and projects on four transit lines' });
     const motions = map.locator('animateMotion[repeatCount="indefinite"]');

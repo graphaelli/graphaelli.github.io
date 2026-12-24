@@ -180,6 +180,9 @@ button, select, input { font: inherit; color: inherit; }
   .intro :is(h1, p, button) { pointer-events: auto; }
 }
 @media (max-width: 365px) {
+  .nav { column-gap: 5px; font-size: 16px; }
+  .nav .brand { font-size: 17px; }
+  .intro { padding-top: 20px; }
   .map text { font-size: 14px; }
   .map .map-line-label { font-size: 12px; }
 }
